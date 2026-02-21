@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="title">
+                <h1>ROCK<br>PAPER<br>SCISSORS</h1>
+            </div>
+            <div class="scores">
+                <div class="score-box">
+                    <p class="score-label">COMPUTER<br>SCORE</p>
+                    <p class="score-number" id="computer-score">0</p>
+                </div>
+                <div class="score-box">
+                    <p class="score-label">YOUR<br>SCORE</p>
+                    <p class="score-number" id="your-score">0</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Area -->
+        <main class="game-area">
+            
+            <!-- Selection Screen -->
+            <section class="selection-section" id="selection-section">
+                <svg class="triangle-lines" viewBox="0 0 500 400">
+                    <line x1="250" y1="90" x2="100" y2="310" stroke="#000000" stroke-width="3" opacity="0.2"/>
+                    <line x1="250" y1="90" x2="400" y2="310" stroke="#000000" stroke-width="3" opacity="0.2"/>
+                    <line x1="100" y1="310" x2="400" y2="310" stroke="#000000" stroke-width="3" opacity="0.2"/>
+                </svg>
+                
+                <div class="choices-triangle">
+                    <div class="choice-btn rock-btn" data-choice="rock">
+                        <div class="choice-circle blue-circle">
+                            <div class="white-inner">
+                                <div class="hand-icon">✊</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-btn paper-btn" data-choice="paper">
+                        <div class="choice-circle orange-circle">
+                            <div class="white-inner">
+                                <div class="hand-icon">✋</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-btn scissors-btn" data-choice="scissors">
+                        <div class="choice-circle purple-circle">
+                            <div class="white-inner">
+                                <div class="hand-icon">✌️</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Screen -->
+            <section class="result-section hidden" id="result-section">
+                <div class="picks-container">
+                    <div class="pick-column">
+                        <p class="pick-label">YOU PICKED</p>
+                        <div class="picked-display" id="user-picked"></div>
+                    </div>
+                    
+                    <div class="result-column">
+                        <h2 class="result-title" id="result-title">YOU WIN</h2>
+                        <p class="result-subtitle" id="result-subtitle">AGAINST PC</p>
+                        <button class="btn-play-again" id="btn-play-again">PLAY AGAIN</button>
+                    </div>
+                    
+                    <div class="pick-column">
+                        <p class="pick-label">PC PICKED</p>
+                        <div class="picked-display" id="pc-picked"></div>
+                    </div>
+                </div>
+                
+                <div class="bottom-buttons">
+                    <button class="btn-rules-outline" id="btn-rules-result">RULES</button>
+                    <button class="btn-next" id="btn-next">NEXT</button>
+                </div>
+            </section>
+
+            <!-- Victory Screen -->
+            <section class="victory-section hidden" id="victory-section">
+                <div class="stars">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                
+                <div class="trophy">🏆</div>
+                <h1 class="hurray">HURRAY!!</h1>
+                <p class="won-message">YOU WON THE GAME</p>
+                <button class="btn-play-again" id="btn-play-victory">PLAY AGAIN</button>
+                <button class="btn-rules-outline victory-rules" id="btn-rules-victory">RULES</button>
+            </section>
+
+        </main>
+
+        <!-- Fixed Rules Button -->
+        <button class="btn-rules-fixed" id="btn-rules-main">RULES</button>
+
+    </div>
+
+    <!-- Rules Modal -->
+    <div class="rules-modal hidden" id="rules-modal">
+        <div class="rules-content">
+            <button class="btn-close" id="btn-close">✕</button>
+            <h2 class="rules-title">Game Rules</h2>
+            <div class="rules-items">
+                <div class="rule-item">
+                    <div class="rule-bullet">▪</div>
+                    <p>Rock beats scissors, scissors beat paper, and paper beats rock.</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-bullet">▪</div>
+                    <p>Agree ahead of time whether you'll count off "rock, paper, scissors, shoot" or just "rock, paper, scissors."</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-bullet">▪</div>
+                    <p>Use rock, paper, scissors to settle minor decisions or simply play to pass the time</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-bullet">▪</div>
+                    <p>If both players lay down the same hand, each player lays down another hand</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
