@@ -400,7 +400,7 @@ body {
     width: 201px;
     height: 201px;
     left: 50%;
-    top: 50%;
+    top: 60%;
     transform: translate(-50%, -50%);
     z-index: 5;
     /* Trophy behind stars */
