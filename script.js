@@ -45,14 +45,14 @@ let yourScore = 0;
 function loadScores() {
     const savedComputerScore = localStorage.getItem('computerScore');
     const savedYourScore = localStorage.getItem('yourScore');
-    
+
     if (savedComputerScore !== null) {
         computerScore = parseInt(savedComputerScore);
     }
     if (savedYourScore !== null) {
         yourScore = parseInt(savedYourScore);
     }
-    
+
     updateScoreDisplay();
 }
 
@@ -95,14 +95,14 @@ function determineWinner(userChoice, pcChoice) {
     if (userChoice === pcChoice) {
         return 'tie';
     }
-    
+
     // Win conditions
     const winConditions = {
         rock: 'scissors',
         paper: 'rock',
         scissors: 'paper'
     };
-    
+
     if (winConditions[userChoice] === pcChoice) {
         return 'user';
     } else {
@@ -117,10 +117,10 @@ function determineWinner(userChoice, pcChoice) {
  */
 function createChoiceDisplay(choice) {
     const container = document.createElement('div');
-    
+
     let circleClass = '';
     let icon = '';
-    
+
     if (choice === 'rock') {
         circleClass = 'blue-circle';
         icon = '✊';
@@ -131,14 +131,14 @@ function createChoiceDisplay(choice) {
         circleClass = 'purple-circle';
         icon = '✌️';
     }
-    
+
     container.className = `choice-circle ${circleClass}`;
     container.innerHTML = `
         <div class="white-inner">
             <div class="hand-icon">${icon}</div>
         </div>
     `;
-    
+
     return container;
 }
 
@@ -149,21 +149,21 @@ function createChoiceDisplay(choice) {
 function playRound(userChoice) {
     // Get computer's choice (simultaneous turn as per requirement)
     const pcChoice = getComputerChoice();
-    
+
     // Determine winner
     const winner = determineWinner(userChoice, pcChoice);
-    
+
     // Update scores
     if (winner === 'user') {
         yourScore++;
     } else if (winner === 'computer') {
         computerScore++;
     }
-    
+
     // Save scores to localStorage
     saveScores();
     updateScoreDisplay();
-    
+
     // Show result screen
     showResultScreen(userChoice, pcChoice, winner);
 }
@@ -177,20 +177,20 @@ function playRound(userChoice) {
 function showResultScreen(userChoice, pcChoice, winner) {
     // Hide selection section
     selectionSection.classList.add('hidden');
-    
+
     // Clear previous picks
     userPickedEl.innerHTML = '';
     pcPickedEl.innerHTML = '';
     userPickedEl.classList.remove('winner');
     pcPickedEl.classList.remove('winner');
-    
+
     // Create and display choices
     const userDisplay = createChoiceDisplay(userChoice);
     const pcDisplay = createChoiceDisplay(pcChoice);
-    
+
     userPickedEl.appendChild(userDisplay);
     pcPickedEl.appendChild(pcDisplay);
-    
+
     // Display result message and winner effect
     if (winner === 'user') {
         resultTitleEl.textContent = 'YOU WIN';
@@ -208,10 +208,10 @@ function showResultScreen(userChoice, pcChoice, winner) {
         // No winner rings for tie
         btnNext.style.display = 'none'; // Hide NEXT button
     }
-    
+
     // Show result section
     resultSection.classList.remove('hidden');
-    
+
     // Hide main rules button
     btnRulesMain.style.display = 'none';
 }
@@ -222,6 +222,7 @@ function showResultScreen(userChoice, pcChoice, winner) {
 function showVictoryScreen() {
     resultSection.classList.add('hidden');
     victorySection.classList.remove('hidden');
+    btnRulesMain.style.display = 'block';
 }
 
 /**
@@ -297,13 +298,13 @@ rulesModal.addEventListener('click', (e) => {
 function init() {
     // Load saved scores from localStorage
     loadScores();
-    
+
     // Ensure we start on selection screen
     selectionSection.classList.remove('hidden');
     resultSection.classList.add('hidden');
     victorySection.classList.add('hidden');
     btnRulesMain.style.display = 'block';
-    
+
     console.log('Game initialized!');
     console.log('Computer Score:', computerScore);
     console.log('Your Score:', yourScore);

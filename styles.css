@@ -233,11 +233,13 @@ body {
         height: 220px;
         opacity: 0;
     }
+
     33% {
         width: 280px;
         height: 280px;
         opacity: 1;
     }
+
     100% {
         width: 280px;
         height: 280px;
@@ -251,16 +253,19 @@ body {
         height: 220px;
         opacity: 0;
     }
+
     33% {
         width: 220px;
         height: 220px;
         opacity: 0;
     }
+
     66% {
         width: 360px;
         height: 360px;
         opacity: 1;
     }
+
     100% {
         width: 360px;
         height: 360px;
@@ -272,9 +277,11 @@ body {
     0% {
         box-shadow: 0 0 0 0 rgba(42, 183, 73, 0);
     }
+
     66% {
         box-shadow: 0 0 0 0 rgba(42, 183, 73, 0);
     }
+
     100% {
         box-shadow: 0 0 0 60px rgba(42, 183, 73, 0.1);
     }
@@ -367,62 +374,57 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 450px;
-    position: relative;
+    padding-top: 20px;
+    text-align: center;
 }
 
-.stars {
+.trophy-group-container {
+    position: relative;
+    width: 504px;
+    height: 297px;
+    margin: 0 auto 20px;
+}
+
+.stars-ensemble {
     position: absolute;
-    width: 100%;
-    height: 100%;
     top: 0;
     left: 0;
-    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    /* Stars on top */
 }
 
-.star {
+.trophy-exact {
     position: absolute;
-    color: #FFFFFF;
-    font-size: 35px;
-    animation: twinkle 2s infinite;
-}
-
-.star:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
-.star:nth-child(2) { top: 25%; right: 25%; animation-delay: 0.3s; }
-.star:nth-child(3) { top: 45%; left: 15%; animation-delay: 0.6s; }
-.star:nth-child(4) { bottom: 30%; right: 20%; animation-delay: 0.9s; }
-.star:nth-child(5) { bottom: 20%; left: 30%; animation-delay: 1.2s; }
-.star:nth-child(6) { top: 35%; right: 15%; animation-delay: 1.5s; }
-
-@keyframes twinkle {
-    0%, 100% { opacity: 0; transform: scale(0); }
-    50% { opacity: 1; transform: scale(1); }
-}
-
-.trophy {
-    font-size: 180px;
-    margin-bottom: 25px;
+    width: 201px;
+    height: 201px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    /* Trophy behind stars */
 }
 
 .hurray {
     color: #FFFFFF;
-    font-size: 90px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
+    font-size: 91px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    margin: 0;
+    line-height: 1;
 }
 
 .won-message {
     color: #FFFFFF;
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-bottom: 35px;
+    font-size: 41px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-top: 10px;
+    margin-bottom: 50px;
 }
 
-.victory-rules {
-    margin-top: 25px;
-}
+
 
 /* ===== FIXED RULES BUTTON ===== */
 .btn-rules-fixed {
@@ -528,46 +530,52 @@ body {
         flex-direction: column;
         gap: 20px;
     }
-    
+
     .title h1 {
         font-size: 28px;
         text-align: center;
     }
-    
+
     .choices-triangle,
     .triangle-lines {
         width: 350px;
         height: 300px;
     }
-    
+
     .choice-circle {
         width: 120px;
         height: 120px;
     }
-    
+
     .white-inner {
         width: 90px;
         height: 90px;
     }
-    
+
     .hand-icon {
         font-size: 40px;
     }
-    
+
     .picks-container {
         flex-direction: column;
         gap: 40px;
     }
-    
-    .result-title {
-        font-size: 36px;
-    }
-    
+
     .hurray {
         font-size: 60px;
     }
-    
-    .trophy {
-        font-size: 120px;
+
+    .won-message {
+        font-size: 28px;
+    }
+
+    .trophy-group-container {
+        width: 300px;
+        height: 250px;
+    }
+
+    .trophy-exact {
+        width: 120px;
+        height: 120px;
     }
 }
